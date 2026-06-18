@@ -8,6 +8,16 @@
   --danger: #dc2626;
 }
 
+[data-theme="dark"] {
+  --bg: #1a1a1a;
+  --card: #2d2d2d;
+  --text: #e0e0e0;
+  --muted: #999999;
+  --border: #444444;
+  --accent: #3b82f6;
+  --danger: #ef4444;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -32,9 +42,31 @@ body {
   padding: 24px;
 }
 
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
 .todo-app h1 {
-  margin: 0 0 18px;
+  margin: 0;
   font-size: 1.8rem;
+  flex: 1;
+}
+
+.theme-toggle {
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.theme-toggle:hover {
+  background-color: var(--border);
 }
 
 .todo-form {
@@ -111,4 +143,17 @@ body {
   margin: 0;
   color: var(--muted);
   text-align: center;
+}
+
+.todo-form input {
+  background: var(--card);
+  color: var(--text);
+}
+
+.todo-form input::placeholder {
+  color: var(--muted);
+}
+
+.todo-item {
+  background: var(--card);
 }
